@@ -50,6 +50,8 @@ For code work, broaden verification only after focused checks are green. See `QU
 
 ## Local Agent rules
 
+For routine QA, do not install or launch Android emulators, AVDs/system images or full VMs. Use the existing host/JVM tests and explicitly selected physical test phone; if unavailable, record native acceptance as BLOCKED. Do not execute the historical emulator-only seeded smoke on a physical phone.
+
 Before local execution verify the tracker repository binding and daemon state on `agent-control`. Do not race a healthy active task or create a duplicate. Local Agent is the executor, not the planner: changes/commands must be bounded and evidence-driven.
 
 For physical Samsung ADB work, reserve the declared `android:s22` resource, discover the currently attached authorized USB or wireless connection, and verify the expected model. Do not hard-code or commit transient endpoints/serials. For updates preserving data, follow the APK signature checks in `QUALITY_GATE.md`.

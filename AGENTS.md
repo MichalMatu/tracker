@@ -73,6 +73,8 @@ Use the narrowest useful evidence first:
 
 Do not broaden baselines or suppress real failures merely to get green output.
 
+Routine QA must not provision Android AVDs, emulator system images or full virtual machines. Prefer host/JVM tests and the authorized physical test phone. If the phone is unavailable, mark native acceptance BLOCKED. The historical emulator-only seeded smoke resets application data: do not run it on a physical phone. Re-activation of this inactive project must replace that legacy workflow with data-preserving physical-device verification before native acceptance.
+
 ## Worker selection
 
 - **ChatGPT sandbox:** source analysis, patches, static checks, focused JVM/Gradle work when dependencies are available.

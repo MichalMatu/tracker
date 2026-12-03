@@ -32,7 +32,7 @@ Use the cheapest realistic evidence first:
 2. affected module tests and detekt/ktlint/lint;
 3. repository `qualityCheck`;
 4. `:app:assembleDebug`;
-5. emulator/device validation when behavior depends on Android/Bluetooth runtime.
+5. authorized physical-device validation when behavior depends on Android/Bluetooth runtime. No automatic local emulator provisioning; unavailable physical evidence is BLOCKED. Historical destructive emulator fixtures must not be used on a phone.
 
 Do not repeatedly run the full gate while a focused failure is still unresolved.
 
