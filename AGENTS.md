@@ -61,6 +61,14 @@ Work directly on `main` unless the user explicitly requests a branch/PR. `agent-
 
 Use direct GitHub writes for bounded source/config/docs changes when the exact diff plus CI can verify them. A commit proves publication, not execution.
 
+## QA workspace and storage policy
+
+- Reuse the registered managed checkout, compatible incremental build directories, host Gradle/package-manager stores, SDKs and browser cache.
+- Do not create per-test checkout clones or archive complete QA workspaces, including after failed tests. Never retain copies of `.git`, dependency trees or reproducible build caches as routine QA evidence.
+- Keep exact source SHA, selected checks, outcome, necessary redacted diagnostics and unique unpublished work. Remove only disposable test outputs after descendants exit and durable evidence exists, regardless of outcome.
+- Preserve private field telemetry outside Git, required release artifacts and explicitly authorized rollback state. Separate sandbox transport packs from QA evidence; create them only for a distinct environment that needs them.
+- Do not add a cache manager, archive manager or scheduled cleanup service. Never clean active owner work.
+
 ## Verification ladder
 
 Use the narrowest useful evidence first:
